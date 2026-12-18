@@ -86,6 +86,12 @@ async function fetchHTML(path, validate) {
 }
 
 // ==== PARSER ====
+// Halaman dianggap benar kalau canonical/og:url-nya menyebut slug yang diminta
+const samePage = (h, s) => {
+  const m = String(h).match(/(?:canonical|og:url)[^>]*/gi);
+  return !m || m.some(x => x.includes(s));
+};
+
 function parseCards($, root) {
   const out = [];
   const list = root ? root.find('ul li .detpost') : $(cfg.SELECTORS.cardList);
@@ -148,7 +154,7 @@ async function search(q) {
 }
 
 async function anime(slug) {
-  const $ = cheerio.load(await fetchHTML(`/anime/${slug}/`, h => /infozingle|episodelist|\/episode\//.test(h)));
+  const $ = cheerio.load(await fetchHTML(`/anime/${slug}/`, h => samePage(h, slug)));
   const info = {};
   $(cfg.SELECTORS.animeInfo).each((_, el) => {
     const text = $(el).text();
@@ -191,7 +197,7 @@ async function anime(slug) {
 }
 
 async function episode(slug) {
-  const $ = cheerio.load(await fetchHTML(`/episode/${slug}/`, h => /mirrorstream|embed-stream|<iframe/i.test(h)));
+  const $ = cheerio.load(await fetchHTML(`/episode/${slug}/`, h => samePage(h, slug)));
   const servers = [];
   $(cfg.SELECTORS.episodeServers).each((_, el) => {
     const token = $(el).attr('data-content');
