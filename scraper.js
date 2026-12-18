@@ -39,7 +39,7 @@ function isDomainError(e) {
   );
 }
 
-async function doFetch(path) {
+async function doFetch(path, validate) {
   let lastErr;
   for (let attempt = 0; attempt < cfg.MAX_RETRIES; attempt++) {
     const domains = healthyDomains();
@@ -55,6 +55,7 @@ async function doFetch(path) {
         decompress: true,
         validateStatus: s => s >= 200 && s < 400,
       });
+      if (validate && !validate(res.data)) throw new Error('halaman tidak sesuai dari ' + domain);
       deadUntil.delete(domain);
       cache.set(path, res.data);
       return res.data;
@@ -71,11 +72,11 @@ async function doFetch(path) {
   );
 }
 
-async function fetchHTML(path) {
+async function fetchHTML(path, validate) {
   if (cache.has(path)) return cache.get(path);
   if (inflight.has(path)) return inflight.get(path);
 
-  const p = doFetch(path);
+  const p = doFetch(path, validate);
   inflight.set(path, p);
   try {
     return await p;
@@ -147,7 +148,7 @@ async function search(q) {
 }
 
 async function anime(slug) {
-  const $ = cheerio.load(await fetchHTML(`/anime/${slug}/`));
+  const $ = cheerio.load(await fetchHTML(`/anime/${slug}/`, h => /infozingle|episodelist|\/episode\//.test(h)));
   const info = {};
   $(cfg.SELECTORS.animeInfo).each((_, el) => {
     const text = $(el).text();
@@ -194,7 +195,7 @@ async function anime(slug) {
 }
 
 async function episode(slug) {
-  const $ = cheerio.load(await fetchHTML(`/${slug}/`));
+  const $ = cheerio.load(await fetchHTML(`/${slug}/`, h => /mirrorstream|embed-stream|<iframe/i.test(h)));
   const servers = [];
   $(cfg.SELECTORS.episodeServers).each((_, el) => {
     const token = $(el).attr('data-content');
