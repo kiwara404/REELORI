@@ -55,7 +55,7 @@ async function doFetch(path, validate) {
         decompress: true,
         validateStatus: s => s >= 200 && s < 400,
       });
-      if (validate && !validate(res.data)) throw new Error('halaman tidak sesuai dari ' + domain);
+      if (validate && !validate(res.data)) throw new Error('halaman tidak sesuai: ' + target);
       deadUntil.delete(domain);
       cache.set(path, res.data);
       return res.data;
@@ -262,8 +262,13 @@ async function resolveServer(token) {
   if (cache.has(key)) return cache.get(key);
   const domain = healthyDomains()[0];
   const headers = { ...buildHeaders(domain), 'Content-Type': 'application/x-www-form-urlencoded', 'X-Requested-With': 'XMLHttpRequest' };
-  const post = async body =>
-    (await axios.post(domain + '/wp-admin/admin-ajax.php', new URLSearchParams(body).toString(), { headers, timeout: cfg.TIMEOUT_MS })).data;
+  const viaProxy = !!cfg.PROXY_TEMPLATE;
+  const post = async body => {
+    const target = domain + '/wp-admin/admin-ajax.php';
+    const url = viaProxy ? cfg.PROXY_TEMPLATE.replace('/fetch?', '/post?').replace('{url}', encodeURIComponent(target)) : target;
+    const h = viaProxy ? { 'Content-Type': 'application/x-www-form-urlencoded' } : headers;
+    return (await axios.post(url, new URLSearchParams(body).toString(), { headers: h, timeout: cfg.TIMEOUT_MS })).data;
+  };
   const n = await post({ action: cfg.NONCE_ACTION });
   const r = await post({ ...p, nonce: n.data, action: cfg.SERVER_ACTION });
   const src = cheerio.load(Buffer.from(r.data, 'base64').toString())('iframe').attr('src');

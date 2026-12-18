@@ -67,6 +67,8 @@ api.get('/debug', wrap(async (req, res) => {
     title: (html.match(/<title>([^<]*)/i) || [])[1],
     canonical: (html.match(/rel=["']canonical["'][^>]*/i) || [])[0],
     has: { infozingle: /infozingle/.test(html), sinopc: /sinopc/.test(html), episodelist: /episodelist/.test(html), episodeLinks: (html.match(/\/episode\//g) || []).length },
+    actions: [...new Set(html.match(/[a-f0-9]{32}/g) || [])].slice(0, 10),
+    mirror: (html.match(/data-content="[^"]{0,80}/) || [])[0],
     sample: html.slice(i, i + 1200),
   });
 }));
