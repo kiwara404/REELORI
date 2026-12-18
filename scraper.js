@@ -45,8 +45,11 @@ async function doFetch(path) {
     const domains = healthyDomains();
     const domain = domains[attempt % domains.length];
     try {
-      const res = await axios.get(domain + path, {
-        headers: buildHeaders(domain),
+      const target = domain + path;
+      const res = await axios.get(
+        cfg.PROXY_TEMPLATE ? cfg.PROXY_TEMPLATE.replace('{url}', encodeURIComponent(target)) : target,
+        {
+        headers: cfg.PROXY_TEMPLATE ? {} : buildHeaders(domain),
         timeout: cfg.TIMEOUT_MS,
         maxRedirects: cfg.MAX_REDIRECTS,
         decompress: true,

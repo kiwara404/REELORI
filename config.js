@@ -12,7 +12,7 @@ module.exports = {
   NODE_ENV: process.env.NODE_ENV || 'development',
 
   TIMEOUT_MS: num(process.env.TIMEOUT_MS, 15000),
-  MAX_RETRIES: num(process.env.MAX_RETRIES, 6),
+  MAX_RETRIES: num(process.env.MAX_RETRIES, 3),
   RETRY_BASE_DELAY_MS: num(process.env.RETRY_BASE_DELAY_MS, 400),
   MAX_REDIRECTS: num(process.env.MAX_REDIRECTS, 5),
   CACHE_TTL_MS: num(process.env.CACHE_TTL_MS, 5 * 60 * 1000),
@@ -31,6 +31,7 @@ module.exports = {
     'https://otakudesu.love',
   ]),
 
+  PROXY_TEMPLATE: process.env.PROXY_TEMPLATE || null,
   NONCE_ACTION: process.env.NONCE_ACTION || 'aa1208d27f29ca340c92c66d1926f13f',
   SERVER_ACTION: process.env.SERVER_ACTION || '2a3505c93b0035d3f455df82bf976b84',
 
