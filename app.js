@@ -3,7 +3,8 @@ const cors = require('cors');
 const rateLimit = require('express-rate-limit');
 const path = require('path');
 const cfg = require('./config');
-const sc = require('./scraper');
+// SITE=la -> parser otakudesu.la (butuh DOMAINS=https://otakudesu.la); default = otakudesu.show
+const sc = require(process.env.SITE === 'la' ? './scraper-la' : './scraper');
 
 const app = express();
 app.disable('x-powered-by');
