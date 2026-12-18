@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="id"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Animora – Nonton Anime Sub Indo</title>
+<meta name="description" content="Animora: nonton anime subtitle Indonesia, update tiap hari, tanpa ribet.">
+<meta name="referrer" content="no-referrer">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0b0b10;--s:#15151d;--s2:#1e1e29;--t:#f2f2f7;--m:#9a9ab0;--a:#ff5a3c;--r:14px}
+*{box-sizing:border-box;margin:0}html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--t);font:15px/1.55 Inter,system-ui,sans-serif;padding-bottom:env(safe-area-inset-bottom)}
+a{color:inherit;text-decoration:none}button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+:focus-visible{outline:2px solid var(--a);outline-offset:2px}
+h1,h2,h3{font-family:Sora,sans-serif;letter-spacing:-.02em}
+header{position:sticky;top:0;z-index:9;display:flex;gap:16px;align-items:center;padding:12px 4vw;padding-top:calc(12px + env(safe-area-inset-top));background:rgba(11,11,16,.85);backdrop-filter:blur(14px);border-bottom:1px solid #ffffff12}
+.logo{font:800 22px Sora;color:var(--a)}nav{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
+nav a{padding:6px 12px;border-radius:99px;color:var(--m);white-space:nowrap;transition:.2s}nav a:hover,nav a.on{background:var(--s2);color:var(--t)}
+form{margin-left:auto}input{background:var(--s);border:1px solid #ffffff14;color:var(--t);padding:9px 14px;border-radius:99px;width:min(230px,38vw);font:inherit}
+main{padding:24px 4vw 60px;max-width:1400px;margin:auto;min-height:80vh}
+.hero{display:grid;grid-template-columns:1.2fr 1fr;gap:32px;align-items:center;margin-bottom:40px}
+.hero img{width:100%;max-height:420px;object-fit:cover;border-radius:var(--r);aspect-ratio:3/4;justify-self:end;max-width:320px}
+.hero h1{font-size:clamp(28px,5vw,52px);line-height:1.08;margin:8px 0 16px}
+.tag{color:var(--a);font-weight:600;font-size:13px;letter-spacing:.08em;text-transform:uppercase}
+.btn{display:inline-block;background:var(--a);color:#fff;padding:11px 22px;border-radius:99px;font-weight:600;transition:.2s}.btn:hover{transform:translateY(-2px)}
+.btn.g{background:var(--s2)}
+.sec{display:flex;justify-content:space-between;align-items:baseline;margin:34px 0 14px}.sec a{color:var(--m);font-size:14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:16px}
+.card{position:relative;display:block;transition:.25s}.card:hover{transform:translateY(-4px)}
+.card .im{aspect-ratio:3/4;border-radius:var(--r);overflow:hidden;background:var(--s)}
+.card img{width:100%;height:100%;object-fit:cover}
+.card b{display:block;margin-top:8px;font-weight:500;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.card small{color:var(--m)}.badge{position:absolute;top:8px;left:8px;background:var(--a);font-size:12px;font-weight:600;padding:2px 9px;border-radius:99px}
+.sk{background:linear-gradient(90deg,var(--s),var(--s2),var(--s));background-size:200%;animation:sk 1.2s infinite;border-radius:var(--r);aspect-ratio:3/4}@keyframes sk{to{background-position:-200%}}
+.det{display:grid;grid-template-columns:240px 1fr;gap:30px}.det>img{width:100%;border-radius:var(--r)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}.chip{background:var(--s2);padding:4px 12px;border-radius:99px;font-size:13px}
+.info{color:var(--m);font-size:14px;display:grid;gap:2px;margin:12px 0}.info b{color:var(--t);font-weight:500}
+.eps{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:8px;margin-top:12px}
+.eps a{background:var(--s);padding:10px 14px;border-radius:10px;font-size:14px;transition:.2s}.eps a:hover{background:var(--a)}.eps a.on{background:var(--a)}
+.player{aspect-ratio:16/9;background:#000;border-radius:var(--r);overflow:hidden}.player iframe{width:100%;height:100%;border:0}
+.srv{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}.srv button{background:var(--s2);padding:7px 14px;border-radius:99px;font-size:13px}.srv button.on{background:var(--a)}
+.pn{display:flex;gap:10px;margin:14px 0;flex-wrap:wrap}
+.msg{text-align:center;color:var(--m);padding:60px 0}.pager{display:flex;justify-content:center;gap:12px;margin-top:30px}
+.days{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:18px}.days div{background:var(--s);padding:16px;border-radius:var(--r)}.days h3{color:var(--a);margin-bottom:8px}.days a{display:block;padding:4px 0;color:var(--m)}.days a:hover{color:var(--t)}
+footer{text-align:center;color:var(--m);font-size:13px;padding:30px}
+@media(max-width:760px){.hero,.det{grid-template-columns:1fr}.hero img{display:none}.det>img{max-width:200px}.logo{font-size:18px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head><body>
+<header><a class="logo" href="#/">Animora</a>
+<nav id="nav"><a href="#/">Beranda</a><a href="#/ongoing/1">Ongoing</a><a href="#/complete/1">Tamat</a><a href="#/schedule">Jadwal</a><a href="#/genres">Genre</a></nav>
+<form id="sf"><input id="q" type="search" placeholder="Cari anime…" aria-label="Cari anime"></form></header>
+<main id="app"></main>
+<footer>Animora tidak menyimpan video apa pun. Semua konten dimuat dari sumber pihak ketiga.</footer>
+<script>
+const $=s=>document.querySelector(s),app=$('#app'),API='/api';
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const slug=u=>(u||'').split('/').filter(Boolean).pop();
+const clean=t=>String(t||'').replace(/\s*Subtitle Indonesia.*/i,'').replace(/\s*Sub Indo.*/i,'');
+async function get(p){const r=await fetch(API+p);const j=await r.json().catch(()=>({}));if(!r.ok||!j.ok)throw new Error(j.error||'Gagal memuat data');return j}
+const skel=n=>`<div class="grid">${'<div class="sk"></div>'.repeat(n)}</div>`;
+const err=(m,retry)=>`<div class="msg"><p>${esc(m)}</p><br><button class="btn" onclick="route()">Coba lagi</button></div>`;
+const card=a=>`<a class="card" href="#/anime/${esc(a.slug)}"><div class="im"><img loading="lazy" referrerpolicy="no-referrer" src="${esc(a.thumb||'')}" alt="${esc(a.title)}" onerror="this.style.opacity=.2"></div>${a.episode?`<span class="badge">${esc(a.episode.replace(/Episode\s*/i,'Ep '))}</span>`:''}<b>${esc(clean(a.title))}</b><small>${esc(a.day||a.genres||'')}</small></a>`;
+const grid=l=>l.length?`<div class="grid">${l.map(card).join('')}</div>`:'<div class="msg">Tidak ada hasil.</div>';
+const pager=(base,p,has)=>`<div class="pager">${p>1?`<a class="btn g" href="#/${base}/${p-1}">← Sebelumnya</a>`:''}${has?`<a class="btn" href="#/${base}/${p+1}">Berikutnya →</a>`:''}</div>`;
+const GENRES=['action','adventure','comedy','demons','drama','ecchi','fantasy','game','harem','historical','horror','isekai','magic','martial-arts','mecha','military','music','mystery','psychological','romance','school','sci-fi','seinen','shoujo','shounen','slice-of-life','sports','supernatural','thriller','vampire'];
+
+const R={
+async home(){app.innerHTML=skel(12);const{data:d}=await get('/home');const h=d.ongoing[0];
+ app.innerHTML=(h?`<section class="hero"><div><span class="tag">Update terbaru</span><h1>${esc(clean(h.title))}</h1><p style="color:var(--m);margin-bottom:20px">${esc(h.episode)} · ${esc(h.day)} ${esc(h.date)}</p><a class="btn" href="#/anime/${esc(h.slug)}">Tonton sekarang</a></div><img referrerpolicy="no-referrer" src="${esc(h.thumb)}" alt=""></section>`:'')+
+ `<div class="sec"><h2>Sedang tayang</h2><a href="#/ongoing/1">Lihat semua →</a></div>${grid(d.ongoing)}<div class="sec"><h2>Baru tamat</h2><a href="#/complete/1">Lihat semua →</a></div>${grid(d.complete)}`},
+async list(kind,p){app.innerHTML=skel(18);const{data}=await get(`/${kind}?page=${p}`);app.innerHTML=`<h2 style="margin-bottom:16px">${kind==='ongoing'?'Sedang tayang':'Anime tamat'}</h2>${grid(data)}${pager(kind,+p,data.length>=10)}`},
+async search(q){app.innerHTML=skel(12);const{results}=await get('/search?q='+encodeURIComponent(q));app.innerHTML=`<h2 style="margin-bottom:16px">Hasil “${esc(q)}”</h2>${grid(results)}`},
+async genres(){app.innerHTML=`<h2 style="margin-bottom:16px">Genre</h2><div class="chips">${GENRES.map(g=>`<a class="chip" href="#/genre/${g}/1">${g.replace(/-/g,' ')}</a>`).join('')}</div>`},
+async genre(g,p){app.innerHTML=skel(18);const{data}=await get(`/genre/${g}?page=${p}`);app.innerHTML=`<h2 style="margin-bottom:16px;text-transform:capitalize">${esc(g.replace(/-/g,' '))}</h2>${grid(data)}${pager('genre/'+g,+p,data.length>=10)}`},
+async schedule(){app.innerHTML=skel(6);const{data}=await get('/schedule');app.innerHTML=`<h2 style="margin-bottom:16px">Jadwal rilis</h2><div class="days">${Object.entries(data).map(([d,l])=>`<div><h3>${esc(d)}</h3>${l.map(a=>`<a href="#/anime/${esc(slug(a.url))}">${esc(a.title)}</a>`).join('')}</div>`).join('')}</div>`},
+async anime(s){app.innerHTML=skel(6);const a=await get('/anime/'+s);const i=a.info||{};const eps=a.episodes||[];
+ app.innerHTML=`<div class="det"><img referrerpolicy="no-referrer" src="${esc(a.thumb||'')}" alt=""><div><h1>${esc(i.Judul||s)}</h1><div class="chips">${(a.genres||[]).map(g=>`<a class="chip" href="#/genre/${esc(g.toLowerCase().replace(/\s+/g,'-'))}/1">${esc(g)}</a>`).join('')}</div>
+ <div class="info">${['Skor','Status','Studio','Total Episode','Tanggal Rilis'].filter(k=>i[k]).map(k=>`<span><b>${k}:</b> ${esc(i[k])}</span>`).join('')}</div>
+ <p style="color:var(--m);max-width:70ch">${esc(a.sinopsis||'Sinopsis belum tersedia.')}</p>
+ ${eps.length?`<p style="margin-top:18px"><a class="btn" href="#/watch/${esc(eps[eps.length-1].slug)}">▶ Mulai dari Ep 1</a></p>`:''}</div></div>
+ <div class="sec"><h2>Daftar episode (${eps.length})</h2></div><div class="eps">${eps.map(e=>`<a href="#/watch/${esc(e.slug)}">${esc(e.title.replace(/Subtitle Indonesia.*/i,''))}</a>`).join('')||'<div class="msg">Belum ada episode.</div>'}</div>`;
+ document.title=(i.Judul||'Anime')+' – Animora'},
+async watch(s){app.innerHTML=`<div class="player"></div>`;const e=await get('/episode/'+s);const sv=e.servers||[];
+ app.innerHTML=`<h2 style="margin-bottom:14px;font-size:20px">${esc(e.title)}</h2><div class="player" id="pl"></div><div class="srv" id="sv"></div>
+ <div class="pn">${e.prev?`<a class="btn g" href="#/watch/${esc(slug(e.prev))}">← Sebelumnya</a>`:''}${e.animeUrl?`<a class="btn g" href="#/anime/${esc(slug(e.animeUrl))}">Semua episode</a>`:''}${e.next?`<a class="btn" href="#/watch/${esc(slug(e.next))}">Berikutnya →</a>`:''}</div>
+ ${(e.downloads||[]).length?`<div class="sec"><h2>Download</h2></div>${e.downloads.map(d=>`<p style="margin:6px 0"><b>${esc(d.resolusi)}</b> ${d.links.map(l=>`<a class="chip" target="_blank" rel="noopener noreferrer" href="${esc(l.url)}">${esc(l.host)}</a>`).join(' ')}</p>`).join('')}`:''}`;
+ const pl=$('#pl'),box=$('#sv');const show=u=>pl.innerHTML=`<iframe src="${esc(u)}" allowfullscreen referrerpolicy="no-referrer" allow="autoplay; fullscreen"></iframe>`;
+ if(e.iframe)show(e.iframe);else pl.innerHTML='<div class="msg">Pilih server di bawah.</div>';
+ box.innerHTML=(e.iframe?`<button class="on">Default</button>`:'')+sv.map((x,n)=>`<button data-n="${n}">${esc(x.kualitas)} · ${esc(x.server)}</button>`).join('');
+ box.onclick=async ev=>{const b=ev.target.closest('button');if(!b)return;box.querySelectorAll('button').forEach(x=>x.classList.remove('on'));b.classList.add('on');
+  if(!b.dataset.n){show(e.iframe);return}pl.innerHTML='<div class="msg">Memuat server…</div>';
+  try{const r=await get('/server?token='+encodeURIComponent(sv[b.dataset.n].token));show(r.url)}catch(x){pl.innerHTML=`<div class="msg">Server ini gagal, coba server lain.</div>`}};
+ document.title=e.title+' – Animora'}
+};
+async function route(){
+ const [r='',a,b]=location.hash.replace(/^#\//,'').split('/').map(decodeURIComponent);
+ document.querySelectorAll('nav a').forEach(x=>x.classList.toggle('on',x.getAttribute('href')==='#/'+(r==='ongoing'||r==='complete'||r==='schedule'?r+(r==='schedule'?'':'/1'):r==='genres'||r==='genre'?'genres':'')));
+ scrollTo(0,0);document.title='Animora – Nonton Anime Sub Indo';
+ try{
+  if(!r)await R.home();else if(r==='ongoing'||r==='complete')await R.list(r,a||1);else if(r==='search')await R.search(a);
+  else if(r==='genres')await R.genres();else if(r==='genre')await R.genre(a,b||1);else if(r==='schedule')await R.schedule();
+  else if(r==='anime')await R.anime(a);else if(r==='watch')await R.watch(a);else app.innerHTML='<div class="msg">Halaman tidak ditemukan.</div>'
+ }catch(e){app.innerHTML=err(e.message)}
+}
+$('#sf').onsubmit=e=>{e.preventDefault();const v=$('#q').value.trim();if(v)location.hash='#/search/'+encodeURIComponent(v)};
+addEventListener('hashchange',route);route();
+</script></body></html> 
