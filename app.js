@@ -57,6 +57,7 @@ api.get('/genre/:genre', wrap(async (req, res) => {
   res.json({ ok: true, data: await sc.genre(req.params.genre, pg(req.query.page)) });
 }));
 api.get('/debug', wrap(async (req, res) => {
+  res.set('Cache-Control', 'no-store');
   const p = String(req.query.path || '/');
   if (!/^\/[A-Za-z0-9\/_?=&.%-]{0,200}$/.test(p)) return bad(res, 'path tidak valid');
   const html = String(await sc.raw(p));
@@ -69,7 +70,7 @@ api.get('/debug', wrap(async (req, res) => {
     sample: html.slice(i, i + 1200),
   });
 }));
-api.use((req, res) => res.status(404).json({ ok: false, error: 'Endpoint tidak ditemukan' }));
+api.use((req, res) => res.set('Cache-Control', 'no-store').status(404).json({ ok: false, error: 'Endpoint tidak ditemukan' }));
 
 app.use('/api', api);
 app.use(express.static(path.join(__dirname, 'public')));
