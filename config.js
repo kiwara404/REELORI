@@ -25,11 +25,7 @@ module.exports = {
   API_KEY: process.env.API_KEY || null,
   ALLOWED_ORIGINS: list(process.env.ALLOWED_ORIGINS, ['*']),
 
-  DOMAINS: list(process.env.DOMAINS, [
-    'https://otakudesu.blog',
-    'https://otakudesu.cloud',
-    'https://otakudesu.love',
-  ]),
+  DOMAINS: list(process.env.DOMAINS, ['https://otakudesu.la']),
 
   PROXY_TEMPLATE: process.env.PROXY_TEMPLATE || null,
   NONCE_ACTION: process.env.NONCE_ACTION || 'aa1208d27f29ca340c92c66d1926f13f',

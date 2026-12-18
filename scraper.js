@@ -86,189 +86,154 @@ async function fetchHTML(path, validate) {
 }
 
 // ==== PARSER ====
-function parseCards($, root) {
-  const out = [];
-  const list = root ? root.find('ul li .detpost') : $(cfg.SELECTORS.cardList);
-  list.each((_, el) => {
-    const a = $(el).find(cfg.SELECTORS.cardLink);
-    const href = a.attr('href');
-    if (!href) return;
+// ===== Parser untuk situs bertema Animestream (otakudesu.la) =====
+const txt = el => (el.text() || '').replace(/\s+/g, ' ').trim();
+const abs = u => { try { return new URL(u, cfg.DOMAINS[0]).href; } catch { return null; } };
+const EP_RE = /-episode-(\d+)/;
+const serieSlug = s => (s || '').replace(/-episode-.*$/, '');
+const cleanTitle = t => (t || '').replace(/\s*Episode\s*\d+.*$/i, '').replace(/\s*Subtitle Indonesia.*/i, '').trim();
+const SIDE = 'header,nav,aside,footer,#sidebar,.sidebar';
+
+function imgOf(el) {
+  const i = el.find('img').first();
+  const u = i.attr('data-lazy-src') || i.attr('data-src') || i.attr('src') || '';
+  return !u || u.startsWith('data:') ? null : u.replace(/\?resize=.*$/, '');
+}
+
+function _cards($) {
+  const out = [], seen = new Set();
+  $('a[href]').each((_, el) => {
+    const a = $(el), href = a.attr('href') || '', title = a.attr('title') || '';
+    if (!/subtitle indonesia/i.test(title) || !EP_RE.test(href) || a.closest(SIDE).length) return;
+    const eslug = slugOf(href), slug = serieSlug(eslug);
+    if (seen.has(slug)) return;
+    seen.add(slug);
+    const t = txt(a);
     out.push({
-      title:
-        $(el).find(cfg.SELECTORS.cardTitle).attr('alt') ||
-        $(el).find('h2.jdlflm').text().trim(),
-      slug: slugOf(href),
-      url: href,
-      thumb: $(el).find(cfg.SELECTORS.cardTitle).attr('src') || null,
-      episode: $(el).find(cfg.SELECTORS.cardEpisode).text().trim(),
-      day: $(el).find(cfg.SELECTORS.cardDay).text().trim(),
-      date: $(el).find(cfg.SELECTORS.cardDate).text().trim(),
+      title: cleanTitle(title), slug, episodeSlug: eslug, thumb: imgOf(a),
+      episode: (t.match(/Ep\s*\d+/i) || [''])[0],
+      day: (t.match(/(\d+\s+\w+\s+ago)\s*$/) || ['', ''])[1],
+      date: '', completed: /^Completed/i.test(t), url: abs(href),
     });
   });
   return out;
 }
 
-// ==== API FUNCTIONS ====
+function _series($) {
+  const map = new Map();
+  $('a[href*="/series/"]').each((_, el) => {
+    const a = $(el), m = (a.attr('href') || '').match(/\/series\/([^/?#]+)\/?$/);
+    if (!m || a.closest(SIDE).length) return;
+    const cur = map.get(m[1]) || { title: '', slug: m[1], thumb: null, episode: '', day: '', url: abs(a.attr('href')) };
+    cur.title = cur.title || cleanTitle(a.attr('title') || txt(a));
+    cur.thumb = cur.thumb || imgOf(a);
+    map.set(m[1], cur);
+  });
+  return [...map.values()].filter(x => x.title);
+}
+
+const pageUrl = (base, p, qs) => (p > 1 ? `${base}page/${p}/` : base) + qs;
+const list = async (path) => _series(cheerio.load(await fetchHTML(path)));
+
 async function home() {
-  const $ = cheerio.load(await fetchHTML('/'));
-  const g = $('.venz');
-  return { ongoing: parseCards($, g.eq(0)), complete: parseCards($, g.eq(1)) };
+  const all = _cards(cheerio.load(await fetchHTML('/')));
+  return { ongoing: all.filter(c => !c.completed), complete: all.filter(c => c.completed) };
 }
-
-async function ongoing(page = 1) {
-  const path = page > 1 ? `/ongoing-anime/page/${page}/` : '/ongoing-anime/';
-  const $ = cheerio.load(await fetchHTML(path));
-  return parseCards($);
-}
-
-async function complete(page = 1) {
-  const path = page > 1 ? `/complete-anime/page/${page}/` : '/complete-anime/';
-  const $ = cheerio.load(await fetchHTML(path));
-  return parseCards($);
-}
+const ongoing = (p = 1) => list(pageUrl('/series/', p, '?status=ongoing&type=&order=update'));
+const complete = (p = 1) => list(pageUrl('/series/', p, '?status=completed&type=&order=update'));
+const genre = (g, p = 1) => list(pageUrl(`/genres/${g}/`, p, ''));
 
 async function search(q) {
-  const $ = cheerio.load(
-    await fetchHTML(`/?s=${encodeURIComponent(q)}&post_type=anime`)
-  );
-  const results = [];
-  $(cfg.SELECTORS.searchItem).each((_, el) => {
-    const a = $(el).find(cfg.SELECTORS.searchLink);
-    const href = a.attr('href');
-    if (!href) return;
-    results.push({
-      title: a.text().trim(),
-      slug: slugOf(href),
-      url: href,
-      thumb: $(el).find(cfg.SELECTORS.searchThumb).attr('src') || null,
-      genres: $(el).find(cfg.SELECTORS.searchGenre).text().trim(),
-    });
-  });
-  return results;
+  const $ = cheerio.load(await fetchHTML('/?s=' + encodeURIComponent(q)));
+  const r = _series($);
+  return r.length ? r : _cards($);
 }
 
 async function anime(slug) {
-  const $ = cheerio.load(await fetchHTML(`/anime/${slug}/`, h => /infozingle|episodelist|\/episode\//.test(h)));
+  const $ = cheerio.load(await fetchHTML(`/series/${slug}/`, h => h.includes('/series/' + slug)));
+  const title = cleanTitle(txt($('h1').first())) || cleanTitle($('meta[property="og:title"]').attr('content'));
+  const poster = $('img').filter((_, e) => {
+    const u = $(e).attr('data-lazy-src') || $(e).attr('data-src') || $(e).attr('src') || '';
+    return /uploads\/\d{4}\//.test(u) && !/logo|icon/i.test(u);
+  }).first();
+  const thumb = $('meta[property="og:image"]').attr('content') || (poster.length ? (poster.attr('data-lazy-src') || poster.attr('data-src') || poster.attr('src')).replace(/\?resize=.*$/, '') : null);
+  const sinopsis = $('.entry-content[itemprop="description"], [itemprop="description"]').text().trim() ||
+    $('.entry-content p').map((_, p) => txt($(p))).get().join('\n\n') ||
+    $('meta[name="description"]').attr('content') || '';
+
   const info = {};
-  $(cfg.SELECTORS.animeInfo).each((_, el) => {
-    const text = $(el).text();
-    const idx = text.indexOf(':');
-    if (idx === -1) return;
-    info[text.slice(0, idx).trim()] = text.slice(idx + 1).trim();
+  $('.spe span, .infox span').each((_, el) => {
+    const m = txt($(el)).match(/^([A-Za-z ]{2,20}):\s*(.+)$/);
+    if (m && !info[m[1].trim()]) info[m[1].trim()] = m[2].trim();
   });
-  const episodes = [];
-  const batch = [];
-  $('.episodelist').each((_, box) => {
-    const head = $(box).find('.monktit').text().toLowerCase();
-    $(box).find('ul li a').each((_, el) => {
-      const href = $(el).attr('href');
-      if (!href) return;
-      const item = { title: $(el).text().trim(), slug: slugOf(href), url: href };
-      if (head.includes('batch') || href.includes('/batch/') || href.includes('/lengkap/'))
-        batch.push({ resolusi: item.title, url: href });
-      else if (!episodes.some(e => e.slug === item.slug)) episodes.push(item);
-    });
-  });
-  const genres = $('.infozingle a[href*="/genres/"]').map((_, el) => $(el).text().trim()).get();
-  if (!episodes.length) {
-    $('a[href*="/episode/"]').each((_, el) => {
-      const href = $(el).attr('href');
-      const sl = slugOf(href);
-      if (sl && !episodes.some(e => e.slug === sl))
-        episodes.push({ title: $(el).text().trim() || sl, slug: sl, url: href });
-    });
+  const body = txt($('body'));
+  for (const k of ['Status', 'Studio', 'Released', 'Season', 'Type']) {
+    if (info[k]) continue;
+    const m = body.match(new RegExp(k + ':\\s*([^:]{1,60}?)(?=\\s+(?:Status|Studio|Released|Season|Type|Casts|Duration)\\s*:|$)'));
+    if (m) info[k] = m[1].trim();
   }
-  const clean = t => (t || '').replace(/\s*Subtitle Indonesia.*/i, '').trim();
-  return {
-    title: info.Judul || clean($('.jdlrx h1').text()) || clean($('h1').first().text()) || clean($('title').text().split('|')[0]),
-    info,
-    genres,
-    sinopsis:
-      $(cfg.SELECTORS.animeSinopsis).text().trim() ||
-      $('[itemprop="description"]').text().trim() ||
-      $('meta[property="og:description"]').attr('content') ||
-      '',
-    thumb: $(cfg.SELECTORS.animeThumb).attr('src') || $('meta[property="og:image"]').attr('content') || null,
-    episodes,
-    batch,
-  };
+  info['Tanggal Rilis'] = info.Released;
+  info.Judul = title;
+
+  const genres = $('a[href*="/genres/"]').filter((_, a) => !/^View all series/i.test($(a).attr('title') || '') && !$(a).closest(SIDE).length)
+    .map((_, a) => txt($(a))).get();
+
+  const episodes = [], seen = new Set();
+  const collect = strict => $('a[href]').each((_, el) => {
+    const href = ($(el).attr('href') || '').replace(/[?#].*$/, '');
+    const s = slugOf(href);
+    if (!s || !EP_RE.test(s) || seen.has(s)) return;
+    if (strict ? !s.startsWith(slug + '-episode-') : $(el).closest(SIDE).length) return;
+    seen.add(s);
+    const n = +(s.match(EP_RE)[1]);
+    episodes.push({ title: 'Episode ' + n, slug: s, url: href, n });
+  });
+  collect(true);
+  if (!episodes.length) collect(false);
+  episodes.sort((a, b) => b.n - a.n);
+  return { title, info, genres: [...new Set(genres)], sinopsis, thumb, episodes, batch: [] };
+}
+
+function _srcFrom(v) {
+  if (!v) return null;
+  if (/^(https?:)?\/\//.test(v)) return abs(v);
+  try {
+    const h = Buffer.from(v, 'base64').toString('utf8');
+    const m = h.match(/src=["']([^"']+)/i);
+    if (m) return abs(m[1]);
+    if (/^(https?:)?\/\//.test(h.trim())) return abs(h.trim());
+  } catch {}
+  return null;
 }
 
 async function episode(slug) {
-  const $ = cheerio.load(await fetchHTML(`/${slug}/`, h => /mirrorstream|embed-stream|<iframe/i.test(h)));
+  const $ = cheerio.load(await fetchHTML(`/${slug}/`, h => h.includes(slug)));
+  const iframe = $('iframe').map((_, f) => $(f).attr('src') || $(f).attr('data-lazy-src') || $(f).attr('data-src')).get()
+    .find(u => u && /^(https?:)?\/\//.test(u) && !/facebook|disqus|histats|google/i.test(u)) || null;
   const servers = [];
-  $(cfg.SELECTORS.episodeServers).each((_, el) => {
-    const token = $(el).attr('data-content');
-    if (!token) return;
-    servers.push({
-      kualitas: ($(el).closest('ul').attr('class') || '').replace(/^m/, ''),
-      server: $(el).text().trim(),
-      token,
-    });
+  $('select.mirror option, .mirror option').each((_, el) => {
+    const url = _srcFrom($(el).attr('value'));
+    if (url) servers.push({ kualitas: '', server: txt($(el)), url });
   });
-  const downloads = [];
-  $(cfg.SELECTORS.episodeDownloads).each((_, el) => {
-    const resolusi = $(el).find('strong').text().trim();
-    const links = [];
-    $(el)
-      .find('a')
-      .each((_, a) => {
-        const href = $(a).attr('href');
-        if (href) links.push({ host: $(a).text().trim(), url: href });
-      });
-    downloads.push({ resolusi, links });
+  const links = [];
+  $('a[href]').each((_, a) => {
+    const href = $(a).attr('href') || '';
+    if (/^download/i.test(txt($(a))) && /^https?:/.test(href) && !/facebook|twitter/.test(href))
+      try { links.push({ host: new URL(href).hostname.replace(/^www\./, ''), url: href }); } catch {}
   });
+  const nav = t => $('a').filter((_, a) => new RegExp('^' + t + '$', 'i').test(txt($(a)))).first().attr('href') || null;
   return {
-    title: $(cfg.SELECTORS.episodeTitle).text().trim(),
-    iframe: $(cfg.SELECTORS.episodeIframe).attr('src') || null,
-    prev: $('.flir a').filter((_, a) => /prev/i.test($(a).text())).attr('href') || null,
-    next: $('.flir a').filter((_, a) => /next/i.test($(a).text())).attr('href') || null,
-    animeUrl: $('.flir a').filter((_, a) => /see all|semua/i.test($(a).text())).attr('href') || null,
-    servers,
-    downloads,
+    title: txt($('h1').first()), iframe: iframe ? abs(iframe) : null, servers,
+    prev: nav('prev'), next: nav('next'), animeUrl: nav('all episodes'),
+    downloads: links.length ? [{ resolusi: 'Download', links }] : [],
   };
 }
 
-async function schedule() {
-  const $ = cheerio.load(await fetchHTML('/jadwal-rilis/'));
-  const data = {};
-  $(cfg.SELECTORS.scheduleGroup).each((_, el) => {
-    const hari = $(el).find('h2').text().trim();
-    if (!hari) return;
-    data[hari] = [];
-    $(el)
-      .find('ul li a')
-      .each((_, a) => {
-        const href = $(a).attr('href');
-        if (href) data[hari].push({ title: $(a).text().trim(), url: href });
-      });
-  });
-  return data;
-}
-
-async function genre(slug, page = 1) {
-  const path =
-    page > 1 ? `/genres/${slug}/page/${page}/` : `/genres/${slug}/`;
-  const $ = cheerio.load(await fetchHTML(path));
-  return parseCards($);
-}
-
+async function schedule() { return {}; }
 async function resolveServer(token) {
-  let p;
-  try { p = JSON.parse(Buffer.from(token, 'base64').toString()); } catch { throw new Error('token tidak valid'); }
-  const key = 'srv:' + token;
-  if (cache.has(key)) return cache.get(key);
-  const domain = healthyDomains()[0];
-  const headers = { ...buildHeaders(domain), 'Content-Type': 'application/x-www-form-urlencoded', 'X-Requested-With': 'XMLHttpRequest' };
-  const post = async body =>
-    (await axios.post(domain + '/wp-admin/admin-ajax.php', new URLSearchParams(body).toString(), { headers, timeout: cfg.TIMEOUT_MS })).data;
-  const n = await post({ action: cfg.NONCE_ACTION });
-  const r = await post({ ...p, nonce: n.data, action: cfg.SERVER_ACTION });
-  const src = cheerio.load(Buffer.from(r.data, 'base64').toString())('iframe').attr('src');
-  if (!src) throw new Error('iframe server tidak ditemukan');
-  const out = { url: src };
-  cache.set(key, out);
-  return out;
+  const url = _srcFrom(token);
+  if (!url) throw new Error('token tidak valid');
+  return { url };
 }
 
-module.exports = { raw: fetchHTML, resolveServer, home, ongoing, complete, search, anime, episode, schedule, genre }; 
+module.exports = { raw: fetchHTML, resolveServer, home, ongoing, complete, search, anime, episode, schedule, genre };
