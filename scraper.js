@@ -169,11 +169,25 @@ async function anime(slug) {
     });
   });
   const genres = $('.infozingle a[href*="/genres/"]').map((_, el) => $(el).text().trim()).get();
+  if (!episodes.length) {
+    $('a[href*="/episode/"]').each((_, el) => {
+      const href = $(el).attr('href');
+      const sl = slugOf(href);
+      if (sl && !episodes.some(e => e.slug === sl))
+        episodes.push({ title: $(el).text().trim() || sl, slug: sl, url: href });
+    });
+  }
+  const clean = t => (t || '').replace(/\s*Subtitle Indonesia.*/i, '').trim();
   return {
+    title: info.Judul || clean($('.jdlrx h1').text()) || clean($('h1').first().text()) || clean($('title').text().split('|')[0]),
     info,
     genres,
-    sinopsis: $(cfg.SELECTORS.animeSinopsis).text().trim(),
-    thumb: $(cfg.SELECTORS.animeThumb).attr('src') || null,
+    sinopsis:
+      $(cfg.SELECTORS.animeSinopsis).text().trim() ||
+      $('[itemprop="description"]').text().trim() ||
+      $('meta[property="og:description"]').attr('content') ||
+      '',
+    thumb: $(cfg.SELECTORS.animeThumb).attr('src') || $('meta[property="og:image"]').attr('content') || null,
     episodes,
     batch,
   };
@@ -256,4 +270,4 @@ async function resolveServer(token) {
   return out;
 }
 
-module.exports = { resolveServer, home, ongoing, complete, search, anime, episode, schedule, genre }; 
+module.exports = { raw: fetchHTML, resolveServer, home, ongoing, complete, search, anime, episode, schedule, genre }; 
