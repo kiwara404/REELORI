@@ -74,12 +74,12 @@ async genres(){app.innerHTML=`<h2 style="margin-bottom:16px">Genre</h2><div clas
 async genre(g,p){app.innerHTML=skel(18);const{data}=await get(`/genre/${g}?page=${p}`);app.innerHTML=`<h2 style="margin-bottom:16px;text-transform:capitalize">${esc(g.replace(/-/g,' '))}</h2>${grid(data)}${pager('genre/'+g,+p,data.length>=10)}`},
 async schedule(){app.innerHTML=skel(6);const{data}=await get('/schedule');app.innerHTML=`<h2 style="margin-bottom:16px">Jadwal rilis</h2><div class="days">${Object.entries(data).map(([d,l])=>`<div><h3>${esc(d)}</h3>${l.map(a=>`<a href="#/anime/${esc(slug(a.url))}">${esc(a.title)}</a>`).join('')}</div>`).join('')}</div>`},
 async anime(s){app.innerHTML=skel(6);const a=await get('/anime/'+s);const i=a.info||{};const eps=a.episodes||[];
- app.innerHTML=`<div class="det"><img referrerpolicy="no-referrer" src="${esc(a.thumb||'')}" alt=""><div><h1>${esc(i.Judul||s)}</h1><div class="chips">${(a.genres||[]).map(g=>`<a class="chip" href="#/genre/${esc(g.toLowerCase().replace(/\s+/g,'-'))}/1">${esc(g)}</a>`).join('')}</div>
+ app.innerHTML=`<div class="det"><img referrerpolicy="no-referrer" src="${esc(a.thumb||'')}" alt=""><div><h1>${esc(a.title||i.Judul||s)}</h1><div class="chips">${(a.genres||[]).map(g=>`<a class="chip" href="#/genre/${esc(g.toLowerCase().replace(/\s+/g,'-'))}/1">${esc(g)}</a>`).join('')}</div>
  <div class="info">${['Skor','Status','Studio','Total Episode','Tanggal Rilis'].filter(k=>i[k]).map(k=>`<span><b>${k}:</b> ${esc(i[k])}</span>`).join('')}</div>
  <p style="color:var(--m);max-width:70ch">${esc(a.sinopsis||'Sinopsis belum tersedia.')}</p>
  ${eps.length?`<p style="margin-top:18px"><a class="btn" href="#/watch/${esc(eps[eps.length-1].slug)}">▶ Mulai dari Ep 1</a></p>`:''}</div></div>
  <div class="sec"><h2>Daftar episode (${eps.length})</h2></div><div class="eps">${eps.map(e=>`<a href="#/watch/${esc(e.slug)}">${esc(e.title.replace(/Subtitle Indonesia.*/i,''))}</a>`).join('')||'<div class="msg">Belum ada episode.</div>'}</div>`;
- document.title=(i.Judul||'Anime')+' – Animora'},
+ document.title=(a.title||i.Judul||'Anime')+' – Animora'},
 async watch(s){app.innerHTML=`<div class="player"></div>`;const e=await get('/episode/'+s);const sv=e.servers||[];
  app.innerHTML=`<h2 style="margin-bottom:14px;font-size:20px">${esc(e.title)}</h2><div class="player" id="pl"></div><div class="srv" id="sv"></div>
  <div class="pn">${e.prev?`<a class="btn g" href="#/watch/${esc(slug(e.prev))}">← Sebelumnya</a>`:''}${e.animeUrl?`<a class="btn g" href="#/anime/${esc(slug(e.animeUrl))}">Semua episode</a>`:''}${e.next?`<a class="btn" href="#/watch/${esc(slug(e.next))}">Berikutnya →</a>`:''}</div>
@@ -104,4 +104,4 @@ async function route(){
 }
 $('#sf').onsubmit=e=>{e.preventDefault();const v=$('#q').value.trim();if(v)location.hash='#/search/'+encodeURIComponent(v)};
 addEventListener('hashchange',route);route();
-</script></body></html> 
+</script></body></html>
