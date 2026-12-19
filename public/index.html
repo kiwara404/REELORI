@@ -5,14 +5,14 @@
 <meta name="description" content="Reelori: nonton anime sub Indo. Rating MyAnimeList, pencarian pintar, rekomendasi sesuai seleramu.">
 <meta name="theme-color" content="#0b090a">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<link rel="manifest" href="/manifest.webmanifest"><link rel="icon" href="/icon.svg" type="image/svg+xml">
+<meta name="color-scheme" content="dark"><meta property="og:title" content="Reelori – Nonton Anime Sub Indo"><meta property="og:description" content="Nonton anime sub Indo dengan rating MyAnimeList dan rekomendasi sesuai seleramu."><meta property="og:type" content="website"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="manifest" href="/manifest.webmanifest"><link rel="icon" href="/icon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://api.jikan.moe"><link rel="preconnect" href="https://cdn.myanimelist.net" crossorigin><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Bebas+Neue&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#0b090a;--s:#151112;--s2:#1f1819;--s3:#2b2224;--t:#f5efef;--m:#a99fa1;--a:#d7263d;--on:#fff;--gold:#f2b84b;--line:rgba(255,255,255,.09);--r:16px;--px:14px;--ease:cubic-bezier(.2,.9,.2,1);--ui:Poppins,system-ui,sans-serif;--logo:'Bebas Neue',Impact,sans-serif}
 @supports(color:color-mix(in oklab,red,blue)){:root{--bg:color-mix(in oklab,var(--a) 4%,#09090b);--s:color-mix(in oklab,var(--a) 7%,#111114);--s2:color-mix(in oklab,var(--a) 9%,#1a1a1e);--s3:color-mix(in oklab,var(--a) 11%,#26262c)}}
 *{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
-html{scroll-behavior:smooth;background:var(--bg)}
+html{scroll-behavior:smooth;background:var(--bg);color-scheme:dark}
 body{background:var(--bg);color:var(--t);font:400 14.5px/1.55 var(--ui);-webkit-font-smoothing:antialiased;overflow-x:hidden}
 a{color:inherit;text-decoration:none}button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
 [hidden]{display:none!important}:focus-visible{outline:2px solid var(--a);outline-offset:2px}
@@ -86,9 +86,10 @@ main{padding-bottom:calc(120px + env(safe-area-inset-bottom));min-height:100vh}
 .eps a.w{color:var(--m)}.eps a.w::after{content:'';position:absolute;bottom:5px;width:14px;height:3px;border-radius:2px;background:var(--a)}.eps a.on{background:var(--a);color:var(--on)}.eps a.on::after{background:var(--on)}
 /* nonton */
 .wpage{padding:calc(76px + env(safe-area-inset-top)) var(--px) 0;max-width:1500px;margin:auto}
-.wgrid{display:grid;grid-template-columns:minmax(0,1fr) 390px;gap:26px;align-items:start}.wgrid.theatre{grid-template-columns:1fr}
+.wgrid{display:grid;grid-template-columns:minmax(0,1fr) 390px;gap:26px;align-items:start}.wleft,.winfo{min-width:0}
+.wgrid.theatre{grid-template-columns:1fr}
 .pwrap{position:relative;aspect-ratio:16/9;background:#000;border-radius:var(--r);overflow:hidden}.pf{position:absolute;inset:0}.pf iframe{width:100%;height:100%;border:0}
-.pwrap.mega::after{content:'';position:absolute;inset:0 0 auto;height:19.5%;z-index:2;background:linear-gradient(#000 80%,transparent)}.pmsg{position:absolute;inset:0;display:grid;place-items:center;color:var(--m);text-align:center;padding:20px}
+.pmsg{position:absolute;inset:0;display:grid;place-items:center;color:var(--m);text-align:center;padding:20px}
 .pwrap:fullscreen,.pwrap.fake{border-radius:0}.pwrap.fake{position:fixed;inset:0;z-index:70;aspect-ratio:auto}.xfs{position:absolute;top:10px;right:10px;z-index:5;width:38px;height:38px;border-radius:50%;background:#000b;display:grid;place-items:center}
 .wt{font:700 19px/1.3 var(--ui);letter-spacing:-.015em;margin:14px 0 10px}
 .wbar{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}.who{display:flex;gap:10px;align-items:center;min-width:0}.who img{width:42px;height:42px;border-radius:50%;object-fit:cover;background:var(--s2)}.who b{display:block;font-weight:600;font-size:14px;line-height:1.25;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:230px}.who small{color:var(--gold);font-weight:600;font-size:12.5px}
@@ -100,8 +101,9 @@ main{padding-bottom:calc(120px + env(safe-area-inset-bottom));min-height:100vh}
 .vi{display:flex;gap:10px;margin-bottom:12px}.vi .th{position:relative;flex:0 0 168px;aspect-ratio:16/9;border-radius:12px;overflow:hidden;background:var(--s2)}.vi img{width:100%;height:100%;object-fit:cover;object-position:center 22%;display:block}
 .vi .dur{position:absolute;right:6px;bottom:6px;background:#000c;font-size:11.5px;font-weight:600;padding:1px 7px;border-radius:6px}.vi .sn{position:absolute;left:0;bottom:0;right:0;background:#000a;font-size:11px;text-align:center;padding:2px;color:var(--m)}
 .vt b{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-weight:500;font-size:13.5px;line-height:1.35}.vt small{color:var(--m);font-size:12px}
-@media(max-width:1000px){.wgrid{grid-template-columns:1fr}.vi .th{flex-basis:44%}}
-@media(orientation:landscape) and (max-height:520px){body.watching #top,body.watching #dock{display:none}body.watching .pwrap{position:fixed;inset:0;z-index:60;border-radius:0;aspect-ratio:auto}}
+@media(max-width:1000px){.wgrid{grid-template-columns:1fr;gap:0}.wleft{display:contents}.wside{margin-top:22px}.vi .th{flex-basis:44%}body.watching #top{display:none}.wpage{padding-top:env(safe-area-inset-top)}
+.wleft>.pwrap{position:sticky;top:0;z-index:35;margin:0 calc(var(--px)*-1);border-radius:0}.wleft>.pwrap.fake{position:fixed;margin:0}}
+@media(orientation:landscape) and (max-height:520px){body.watching #top,body.watching #dock{display:none}body.watching .pwrap{position:fixed;inset:0;z-index:60;border-radius:0;aspect-ratio:auto;margin:0}}
 /* sheet */
 .ov{position:fixed;inset:0;z-index:80;background:rgba(5,4,5,.8);backdrop-filter:blur(8px);display:flex;align-items:flex-end;justify-content:center}.ov.top{align-items:flex-start}
 .sheet{width:min(580px,100%);max-height:86vh;overflow:auto;background:var(--s);border-radius:24px 24px 0 0;padding:18px 18px calc(22px + env(safe-area-inset-bottom));animation:up .35s var(--ease)}.ov.top .sheet{border-radius:0 0 24px 24px;width:min(720px,100%);padding-top:calc(16px + env(safe-area-inset-top))}
@@ -292,15 +294,15 @@ async watch(s){const t=RT;document.body.classList.add('watching');app.innerHTML=
  const e=await get('/episode/'+s,60000);if(t!==RT)return;const aslug=slug(e.animeUrl),n=epNum(e.title),title=clean(e.title),atitle=title.replace(/\s*Episode\s*\d+.*$/i,'').trim();S.seen[s]=1;ls.set('seen',S.seen);
  const mt=S.meta[aslug]||CD[aslug]||{};if(aslug){CD[aslug]={slug:aslug,title:atitle,thumb:mt.thumb};S.hist[aslug]={slug:aslug,title:mt.title||atitle,thumb:mt.thumb||null,ep:s,n,g:mt.g,ts:Date.now()};Object.keys(S.hist).sort((a,b)=>S.hist[b].ts-S.hist[a].ts).slice(30).forEach(k=>delete S.hist[k]);ls.set('hist',S.hist);W.ws={t:Date.now(),g:mt.g}}
  NAV={prev:slug(e.prev),next:slug(e.next)};const sv=e.servers||[],dls=e.downloads||[];const resList=[...new Set(sv.map(x=>x.kualitas).filter(Boolean))].sort((a,b)=>parseInt(a)-parseInt(b));
- app.innerHTML=`<div class="wpage"><div class="wgrid ${S.prefs.theatre?'theatre':''}" id="wg"><div class="wmain"><div class="pwrap" id="pw"><div class="pf" id="pf"></div><button class="xfs" id="xfs" hidden aria-label="Tutup">${ic('x')}</button></div>
- <h1 class="wt">${esc(title)}</h1>
+ app.innerHTML=`<div class="wpage"><div class="wgrid ${S.prefs.theatre?'theatre':''}" id="wg"><div class="wleft"><div class="pwrap" id="pw"><div class="pf" id="pf"></div><button class="xfs" id="xfs" hidden aria-label="Tutup">${ic('x')}</button></div>
+ <div class="winfo"><h1 class="wt">${esc(title)}</h1>
  <div class="wbar"><a class="who" href="${aslug?'#/anime/'+esc(aslug):'#/'}"><img id="wimg" src="${esc(mt.thumb||'')}" referrerpolicy="no-referrer" alt=""><span><b>${esc(atitle)}</b><small id="wrt"></small></span></a>
  <div class="acts"><button class="pill" id="qb">${esc(S.prefs.res)} ${ic('chev')}</button>${sv.length>1?`<button class="rb" id="nxb" aria-label="Ganti server">${ic('swap')}</button>`:''}${aslug?`<button class="rb ${inList(aslug)?'on':''}" data-bm="${esc(aslug)}" aria-label="Simpan">${ic('bookmark')}</button>`:''}<button class="rb" data-share="${esc(title)}" aria-label="Bagikan">${ic('share')}</button>${dls.length?`<button class="rb" id="dlb" aria-label="Download">${ic('download')}</button>`:''}<button class="rb" id="thb" aria-label="Mode lebar">${ic('wide')}</button><button class="rb" id="fsb" aria-label="Layar penuh">${ic('full')}</button></div></div>
  <div class="nav2">${NAV.prev?`<a class="btn g" href="#/watch/${esc(NAV.prev)}">${ic('cl')} Sebelumnya</a>`:''}${NAV.next?`<a class="btn" href="#/watch/${esc(NAV.next)}">Berikutnya ${ic('cr')}</a>`:''}</div>
- <div class="desc" id="wd" hidden></div></div>
+ <div class="desc" id="wd" hidden></div></div></div>
  <aside class="wside"><h3>Episode lain</h3><div id="up"></div><h3 class="hd2" id="sh3" hidden>Serupa</h3><div id="sim"></div></aside></div></div>`;
  const pw=$('#pw'),pf=$('#pf');let curUrl=null,curRes=null,curN=null,tk=0;
- const show=u=>{curUrl=u;pw.classList.toggle('mega',/\/\/(www\.)?mega\./i.test(u));pf.innerHTML=`<iframe src="${esc(u)}" sandbox="allow-scripts allow-same-origin allow-forms allow-presentation" allowfullscreen allow="autoplay; fullscreen; encrypted-media; picture-in-picture"></iframe>`};
+ const show=u=>{curUrl=u;pf.innerHTML=`<iframe src="${esc(u)}" sandbox="allow-scripts allow-same-origin allow-forms allow-presentation" allowfullscreen allow="autoplay; fullscreen; encrypted-media; picture-in-picture"></iframe>`};
  const pref=['odstream','ondesu2hd','filedon','odcdn','mega','blogs','vidhide'],SS=ls.get('srvstat',{});
  const nameOf=n=>(sv[n].server||'').toLowerCase(),rank=x=>{const nm=(x.server||'').toLowerCase(),k=pref.indexOf(nm),st=SS[nm]||{b:0,g:0};return(k<0?6:k)+st.b*4-Math.min(st.g,3)};
  const stat=(nm,f)=>{const s=SS[nm]||(SS[nm]={b:0,g:0});s[f]++;ls.set('srvstat',SS)};
@@ -313,7 +315,7 @@ async watch(s){const t=RT;document.body.classList.add('watching');app.innerHTML=
  const pickRes=async r=>{setCand(r);for(;ci<cand.length;ci++){if(await play(cand[ci],true))return}pf.innerHTML='<div class="pmsg">Server gagal. Coba resolusi lain.</div>'};
  W.sv=k=>{if(k==='d'){tk++;curN=null;show(e.iframe);return}const n=+k;if(sv[n].kualitas!==curRes)setCand(sv[n].kualitas);const j=cand.indexOf(n);if(j>=0)ci=j;play(n,false)};
  W.nx=()=>{if(cand.length<2){toast('Tidak ada server lain');return}ci=(ci+1)%cand.length;play(cand[ci],false)};W.res=r=>pickRes(r);
- $('#qb').onclick=()=>openSheet(`<h3 class="sh">Kualitas</h3><div class="sg"><span>Resolusi</span><div class="seg">${resList.map(r=>`<button class="${r===curRes?'on':''}" data-pr="${esc(r)}">${esc(r)}</button>`).join('')}</div></div>`+resList.map(r=>`<div class="sg"><span>Server ${esc(r)}</span><div>${sv.map((x,n)=>x.kualitas===r?`<button class="chip ${n===curN?'on':''}" data-sv="${n}">${esc(x.server)}</button>`:'').join('')}</div></div>`).join('')+(e.iframe?`<div class="sg"><span>Lainnya</span><div><button class="chip" data-sv="d">Bawaan</button></div></div>`:'')+`<div class="sg"><div><button class="chip" id="xt">Buka di tab baru</button></div></div>`);
+ $('#qb').onclick=()=>openSheet(`<h3 class="sh">Kualitas</h3><div class="sg"><span>Resolusi</span><div class="seg">${resList.map(r=>`<button class="${r===curRes?'on':''}" data-pr="${esc(r)}">${esc(r)}</button>`).join('')}</div></div>`+resList.map(r=>`<div class="sg"><span>Server ${esc(r)}</span><div>${sv.map((x,n)=>x.kualitas===r?`<button class="chip ${n===curN?'on':''}" data-sv="${n}">${esc(x.server)}${/mega/i.test(x.server)?' (ada bar)':''}</button>`:'').join('')}</div></div>`).join('')+(e.iframe?`<div class="sg"><span>Lainnya</span><div><button class="chip" data-sv="d">Bawaan</button></div></div>`:'')+`<div class="sg"><div><button class="chip" id="xt">Buka di tab baru</button></div></div>`);
  const fake=on=>{pw.classList.toggle('fake',on);$('#xfs').hidden=!on};$('#xfs').onclick=()=>fake(false);
  $('#fsb').onclick=async()=>{if(document.fullscreenElement){document.exitFullscreen();return}if(pw.requestFullscreen){try{await pw.requestFullscreen({navigationUI:'hide'});try{await screen.orientation.lock('landscape')}catch{}}catch{fake(true)}}else fake(true)};
  if($('#nxb'))$('#nxb').onclick=()=>W.nx();$('#thb').onclick=()=>{S.prefs.theatre=$('#wg').classList.toggle('theatre');savePrefs()};W.xt=()=>curUrl&&window.open(curUrl,'_blank','noopener,noreferrer');
